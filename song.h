@@ -7,5 +7,6 @@ struct Song {
     QString artist;
     QString album;
     QString filePath;
+    int trackNumber;
     QImage coverArt;
 };

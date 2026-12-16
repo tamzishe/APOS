@@ -7,6 +7,10 @@
 #include <QEventLoop>
 #include <QUrl>
 
+void MusicScanner::sortSongModel(const QVector<Song> &songs){
+    // fill in this by sorting by album then by track number then by song title
+}
+
 QVector<Song> MusicScanner::scanFolder(const QString &folderPath){
     QVector<Song> songs;
 
@@ -41,6 +45,7 @@ QVector<Song> MusicScanner::scanFolder(const QString &folderPath){
         song.title  = meta.stringValue(QMediaMetaData::Title);
         song.artist = meta.stringValue(QMediaMetaData::ContributingArtist);
         song.album  = meta.stringValue(QMediaMetaData::AlbumTitle);
+        song.trackNumber = meta.stringValue(QMediaMetaData::TrackNumber).toInt();
         song.coverArt = meta.value(QMediaMetaData::CoverArtImage).value<QImage>();
         if (song.coverArt.isNull()) {
             song.coverArt = meta.value(QMediaMetaData::ThumbnailImage).value<QImage>();
@@ -56,6 +61,8 @@ QVector<Song> MusicScanner::scanFolder(const QString &folderPath){
 
         songs.append(song);
     }
+    // sort the songs based on album first then song
+    sortSongModel(songs);
 
     return songs;
 }

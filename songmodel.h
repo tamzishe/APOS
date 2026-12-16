@@ -10,6 +10,7 @@ public:
         TitleRole = Qt::UserRole + 1,
         ArtistRole,
         AlbumRole,
+        TrackNumberRole,
         FilePathRole,
         CoverArtRole
     };

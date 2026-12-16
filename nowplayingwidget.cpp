@@ -5,12 +5,9 @@
 NowPlayingWidget::NowPlayingWidget(QWidget *parent)
     : QWidget(parent)
 {
-    m_backButton = new QPushButton("< Back", this);
-    m_backButton->setFocusPolicy(Qt::NoFocus);
-
     m_coverLabel = new QLabel(this);
     m_coverLabel->setAlignment(Qt::AlignCenter);
-    m_coverLabel->setFixedSize(300, 300);
+    m_coverLabel->setFixedSize(200, 200);
 
     m_titleLabel = new QLabel(this);
     m_titleLabel->setAlignment(Qt::AlignCenter);

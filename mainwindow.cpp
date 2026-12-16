@@ -31,7 +31,7 @@ MainWindow::MainWindow(QWidget *parent)
     setCentralWidget(m_stack);
     setWindowTitle("APOS Music Player");
     // resize(400, 600);
-    setFixedSize(320, 480);
+    setFixedSize(240, 240);
 
     setFocusPolicy(Qt::StrongFocus);
     setFocus();
