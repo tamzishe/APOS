@@ -27,6 +27,8 @@ QVariant SongModel::data(const QModelIndex &index, int role) const
         return song.artist;
     case AlbumRole:
         return song.album;
+    case TrackNumberRole:
+        return song.trackNumber;
     case FilePathRole:
         return song.filePath;
     case CoverArtRole:
@@ -49,6 +51,7 @@ QHash<int, QByteArray> SongModel::roleNames() const
     roles[TitleRole] = "title";
     roles[ArtistRole] = "artist";
     roles[AlbumRole] = "album";
+    roles[TrackNumberRole] = "trackNumber";
     roles[FilePathRole] = "filePath";
     roles[CoverArtRole] = "coverArt";
     return roles;

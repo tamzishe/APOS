@@ -7,4 +7,5 @@
 class MusicScanner {
 public:
     static QVector<Song> scanFolder(const QString &folderPath);
+    static void sortSongModel(const QVector<Song> &songs);
 };
