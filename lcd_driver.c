@@ -75,7 +75,7 @@ static hal_status_t hardware_reset(lcd_t *lcd)
     return HAL_OK;
 }
 
-hal_status_t lcd_init(lcd_t *lcd, hal_context_t *hal, const lcd_config_t *config)
+hal_status_t lcd_driver_init(lcd_t *lcd, hal_context_t *hal, const lcd_config_t *config)
 {
     if (lcd == NULL || hal == NULL || config == NULL ||
         config->width == 0 || config->height == 0) {
@@ -110,7 +110,7 @@ hal_status_t lcd_init(lcd_t *lcd, hal_context_t *hal, const lcd_config_t *config
     return hal_pin_write(lcd->hal, lcd->bl_pin, 1);
 }
 
-void lcd_shutdown(lcd_t *lcd)
+void lcd_driver_shutdown(lcd_t *lcd)
 {
     if (lcd == NULL || lcd->hal == NULL) {
         return;
