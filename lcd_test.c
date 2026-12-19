@@ -40,7 +40,7 @@ int main(void)
     lcd_t lcd;
 
     check(hal_init(&hal_cfg, &hal), "hal_init");
-    check(lcd_init(&lcd, hal, &lcd_cfg), "lcd_init");
+    check(lcd_driver_init(&lcd, hal, &lcd_cfg), "lcd_init");
 
     const uint16_t colors[] = { RGB565_RED, RGB565_GREEN, RGB565_BLUE,
                                 RGB565_WHITE, RGB565_BLACK };
@@ -51,7 +51,7 @@ int main(void)
         hal_delay_ms(1500);
     }
 
-    lcd_shutdown(&lcd);
+    lcd_driver_shutdown(&lcd);
     hal_shutdown(hal);
     printf("done\n");
     return EXIT_SUCCESS;
