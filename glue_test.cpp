@@ -93,8 +93,8 @@ int main(int argc, char **argv)
 
     hal_status_t s = hal_init(&hal_cfg, &hal);
     if (s != HAL_OK) die(s, "hal_init");
-    s = lcd_init(&lcd, hal, &lcd_cfg);
-    if (s != HAL_OK) die(s, "lcd_init");
+    s = lcd_driver_init(&lcd, hal, &lcd_cfg);
+    if (s != HAL_OK) die(s, "lcd_driver_init");
     s = input_init(&input, hal, &in_cfg);
     if (s != HAL_OK) die(s, "input_init");
 
