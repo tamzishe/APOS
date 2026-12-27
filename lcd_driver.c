@@ -9,6 +9,7 @@
 #define CMD_CASET  0x2A
 #define CMD_RASET  0x2B
 #define CMD_RAMWR  0x2C
+#define CMD_MADCTL 0x36
 
 /* One step of the init sequence: a command, its parameter bytes, and how
  * long to wait afterwards. Values are Waveshare's for this panel. */
@@ -21,7 +22,7 @@ typedef struct {
 
 static const init_step_t INIT_TABLE[] = {
     { CMD_SLPOUT, 0, {0},                                        120 },
-    { 0x36, 1, { 0x00 },                                           0 },  /* memory access: normal portrait */
+    // { 0x36, 1, { 0x00 },                                           0 },  /* memory access: normal portrait */
     { 0x3A, 1, { 0x05 },                                           0 },  /* 16-bit color (RGB565) */
     { 0xB2, 5, { 0x0C, 0x0C, 0x00, 0x33, 0x33 },                   0 },
     { 0xB7, 1, { 0x00 },                                           0 },
@@ -105,6 +106,9 @@ hal_status_t lcd_driver_init(lcd_t *lcd, hal_context_t *hal, const lcd_config_t 
             hal_delay_ms(step->delay_ms);
         }
     }
+    uint8_t madctl = config->madctl;
+    TRY(write_command(lcd, CMD_MADCTL));
+    TRY(write_data(lcd, &madctl, 1));
 
     /* Backlight last, so the screen doesn't flash random memory contents. */
     return hal_pin_write(lcd->hal, lcd->bl_pin, 1);

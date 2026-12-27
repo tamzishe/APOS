@@ -19,6 +19,7 @@ extern "C"
         uint8_t  rst_pin;   
         uint8_t  dc_pin;
         uint8_t  bl_pin;
+        uint8_t  madctl; // screen orientation (0x60 for 90 degrees clockwise)
     } lcd_config_t;    
     // LCD driver struct
     typedef struct lcd {

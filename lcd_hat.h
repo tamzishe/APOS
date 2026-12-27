@@ -1,10 +1,10 @@
-#ifndef WAVESHARE_LCD_HAT_H
-#define WAVESHARE_LCD_HAT_H
+#ifndef LCD_HAT_H
+#define LCD_HAT_H
 
 // panel
 #define LCD_WIDTH        240
 #define LCD_HEIGHT       240
-
+#define LCD_MADCTL       0x60 // this is to rotate the screen 90 degrees clockwise
 // SPI
 #define LCD_SPI_DEVICE   "/dev/spidev0.0"
 #define LCD_SPI_MODE     0
@@ -25,4 +25,4 @@
 #define JS_RIGHT_PIN     26
 #define JS_PRESS_PIN     13
 
-#endif /* BOARD_WAVESHARE_LCD_HAT_H */
+#endif /* LCD_HAT_H */

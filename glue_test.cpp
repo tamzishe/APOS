@@ -69,6 +69,7 @@ int main(int argc, char **argv)
         .spi_speed_hz      = LCD_SPI_SPEED_HZ,
         .spi_mode          = LCD_SPI_MODE,
         .spi_bits_per_word = 8,
+        .madctl = LCD_MADCTL,
     };
     lcd_config_t lcd_cfg = {
         .width   = LCD_WIDTH,
