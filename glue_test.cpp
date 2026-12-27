@@ -69,7 +69,7 @@ int main(int argc, char **argv)
         .spi_speed_hz      = LCD_SPI_SPEED_HZ,
         .spi_mode          = LCD_SPI_MODE,
         .spi_bits_per_word = 8,
-        .madctl = LCD_MADCTL,
+        
     };
     lcd_config_t lcd_cfg = {
         .width   = LCD_WIDTH,
@@ -77,6 +77,7 @@ int main(int argc, char **argv)
         .rst_pin = LCD_RST_PIN,
         .dc_pin  = LCD_DC_PIN,
         .bl_pin  = LCD_BL_PIN,
+        .madctl = LCD_MADCTL,
     };
     input_config_t in_cfg = {};
     in_cfg.pins[INPUT_KEY_1]     = KEY1_PIN;
