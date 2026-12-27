@@ -40,7 +40,7 @@ int main(void)
     lcd_t lcd;
 
     check(hal_init(&hal_cfg, &hal), "hal_init");
-    check(lcd_driver_init(&lcd, hal, &lcd_cfg), "lcd_init");
+    check(lcd_driver_init(&lcd, hal, &lcd_cfg), "lcd_driver_init");
 
     const uint16_t colors[] = { RGB565_RED, RGB565_GREEN, RGB565_BLUE,
                                 RGB565_WHITE, RGB565_BLACK };

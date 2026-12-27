@@ -132,7 +132,7 @@ int main(int argc, char **argv)
 
     int rc = app.exec();
 
-    lcd_shutdown(&lcd);
+    lcd_driver_shutdown(&lcd);
     input_shutdown(&input);
     hal_shutdown(hal);
     return rc;
