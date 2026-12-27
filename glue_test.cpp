@@ -15,7 +15,7 @@
 
 class TestWidget : public QWidget {
 public:
-    TestWidget() { setFixedSize(BOARD_LCD_WIDTH, BOARD_LCD_HEIGHT); }
+    TestWidget() { setFixedSize(LCD_WIDTH, LCD_HEIGHT); }
 
 protected:
     void paintEvent(QPaintEvent *) override
@@ -65,27 +65,27 @@ int main(int argc, char **argv)
     QApplication app(argc, argv);
 
     hal_config_t hal_cfg = {
-        .spi_device_path   = BOARD_LCD_SPI_DEVICE,
-        .spi_speed_hz      = BOARD_LCD_SPI_SPEED_HZ,
-        .spi_mode          = BOARD_LCD_SPI_MODE,
+        .spi_device_path   = LCD_SPI_DEVICE,
+        .spi_speed_hz      = LCD_SPI_SPEED_HZ,
+        .spi_mode          = LCD_SPI_MODE,
         .spi_bits_per_word = 8,
     };
     lcd_config_t lcd_cfg = {
-        .width   = BOARD_LCD_WIDTH,
-        .height  = BOARD_LCD_HEIGHT,
-        .rst_pin = BOARD_LCD_RST_PIN,
-        .dc_pin  = BOARD_LCD_DC_PIN,
-        .bl_pin  = BOARD_LCD_BL_PIN,
+        .width   = LCD_WIDTH,
+        .height  = LCD_HEIGHT,
+        .rst_pin = LCD_RST_PIN,
+        .dc_pin  = LCD_DC_PIN,
+        .bl_pin  = LCD_BL_PIN,
     };
     input_config_t in_cfg = {};
-    in_cfg.pins[INPUT_KEY_1]     = BOARD_KEY1_PIN;
-    in_cfg.pins[INPUT_KEY_2]     = BOARD_KEY2_PIN;
-    in_cfg.pins[INPUT_KEY_3]     = BOARD_KEY3_PIN;
-    in_cfg.pins[INPUT_KEY_UP]    = BOARD_JS_UP_PIN;
-    in_cfg.pins[INPUT_KEY_DOWN]  = BOARD_JS_DOWN_PIN;
-    in_cfg.pins[INPUT_KEY_LEFT]  = BOARD_JS_LEFT_PIN;
-    in_cfg.pins[INPUT_KEY_RIGHT] = BOARD_JS_RIGHT_PIN;
-    in_cfg.pins[INPUT_KEY_PRESS] = BOARD_JS_PRESS_PIN;
+    in_cfg.pins[INPUT_KEY_1]     = KEY1_PIN;
+    in_cfg.pins[INPUT_KEY_2]     = KEY2_PIN;
+    in_cfg.pins[INPUT_KEY_3]     = KEY3_PIN;
+    in_cfg.pins[INPUT_KEY_UP]    = JS_UP_PIN;
+    in_cfg.pins[INPUT_KEY_DOWN]  = JS_DOWN_PIN;
+    in_cfg.pins[INPUT_KEY_LEFT]  = JS_LEFT_PIN;
+    in_cfg.pins[INPUT_KEY_RIGHT] = JS_RIGHT_PIN;
+    in_cfg.pins[INPUT_KEY_PRESS] = JS_PRESS_PIN;
 
     hal_context_t *hal = nullptr;
     lcd_t lcd;
