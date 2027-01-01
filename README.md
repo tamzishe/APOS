@@ -1,13 +1,14 @@
 # APOS Music Player
 
-An iPod Nano-inspired music player, built with Qt Widgets. This is **Stage 0** of the APOS project: a desktop prototype of the software, ahead of eventually running on custom embedded hardware.
+An iPod Nano-inspired music player, built with Qt Widgets and run on a Raspberry Pi Zero using a PCM5012A DAC module and LCD HAT.
 
 ## About APOS
 
 APOS is a from-scratch embedded music player project, developed in three stages:
 
-- **Stage 0 (current)** — Windows desktop application, built with Qt Widgets and Qt Multimedia. This is where the UI, playback logic, and iPod-style interaction model are designed and refined before touching hardware.
-- **Stage 1** — Port for a Raspberry Pi Zero 2 W.
+- **Stage 1 ** — Windows desktop application, built with Qt Widgets and Qt Multimedia. This stage designs and refines the UI, playback logic, and iPod-style interaction model before touching hardware.
+- **Stage 2 (current)** — Port for a Raspberry Pi Zero with a working display, powered by a laptop or wall adapter.
+- **Stage 3** — Fully portable, battery-powered device with charging built in!
 
 ## Features
 
@@ -16,7 +17,7 @@ APOS is a from-scratch embedded music player project, developed in three stages:
 - Custom list view showing title, artist, and album art per song
 - Click a song to play it; click the currently playing song again to open a fullscreen Now Playing view
 - Fullscreen Now Playing view with enlarged cover art, title, and artist
-- Full keyboard control, modeled to mimic the iPod Nano's click wheel (see below)
+- Full keyboard control, modelled to mimic the iPod Nano's click wheel (see below)
 
 ## Keyboard Controls
 
